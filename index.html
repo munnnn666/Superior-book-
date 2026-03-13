@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPERIOR — Panduan Menjadi Manusia Terbaik Versimu</title>
+<meta name="description" content="Sintesis tiga AI terbaik dunia: panduan lengkap menjadi manusia superior dan bertahan 5 tahun.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09080a;--bg2:#100f12;--bg3:#181620;--bg4:#1e1c26;
+  --sur:#161420;--sur2:#1c1a28;
+  --ink:#f0e8d8;--ink2:#d0c8b8;--muted:#7a7268;--dim:#3a3830;
+  --brd:#232030;--brd2:#2e2a3a;
+  --gold:#d4a843;--gold2:#e8c060;--gold3:#f5d980;--gold4:rgba(212,168,67,.1);
+  --gold5:rgba(212,168,67,.06);
+  --ruby:#9b2335;--emerald:#1a4a30;
+  --sb-w:290px;--nav-h:58px;
+  --fz:17px;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'Source Serif 4',Georgia,serif;
+  --mono:'JetBrains Mono',monospace;
+}
+[data-theme="light"]{
+  --bg:#f5f0e8;--bg2:#ede8dc;--bg3:#e4ddd0;--bg4:#dcd4c4;
+  --sur:#faf6ee;--sur2:#f0eadc;
+  --ink:#1a1510;--ink2:#3a3028;--muted:#6a5e4e;--dim:#b0a090;
+  --brd:#d8cfc0;--brd2:#c8bfac;
+  --gold:#9a6a10;--gold2:#b88020;--gold3:#d4a030;--gold4:rgba(154,106,16,.1);
+  --gold5:rgba(154,106,16,.05);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:var(--fz);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink2);font-family:var(--body);line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+button{cursor:pointer;font-family:inherit}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px}
+
+/* ═══ PROGRESS BAR ═══ */
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:900;
+  background:linear-gradient(90deg,var(--gold),var(--gold3));
+  transform-origin:left;transform:scaleX(0);transition:transform .1s linear}
+
+/* ═══ NAV ═══ */
+#nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:400;
+  background:rgba(9,8,10,.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--brd);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 0;
+  transition:background .3s,border-color .3s}
+[data-theme="light"] #nav{background:rgba(245,240,232,.96)}
+.nav-brand{display:flex;align-items:center;height:var(--nav-h);padding:0 22px;
+  border-right:1px solid var(--brd);gap:14px}
+.nav-brand-title{font-family:var(--serif);font-size:1.1rem;font-weight:900;
+  letter-spacing:.06em;color:var(--ink)}
+.nav-brand-title span{color:var(--gold)}
+.nav-brand-sub{font-family:var(--mono);font-size:.48rem;color:var(--muted);
+  letter-spacing:.18em;text-transform:uppercase}
+.nav-r{display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end}
+
+/* Search */
+#sw{position:relative}
+#si{height:32px;width:0;padding:0;border:1px solid transparent;
+  border-radius:4px;background:transparent;color:var(--ink);
+  font-family:var(--body);font-size:.88rem;outline:none;
+  transition:width .35s ease,padding .35s ease,border-color .25s,background .25s;overflow:hidden}
+#si.open{width:200px;padding:0 32px 0 11px;border-color:var(--brd2);background:var(--sur)}
+#si.open:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold4)}
+#si::placeholder{color:var(--dim)}
+.s-icon{position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:.8rem;pointer-events:none;opacity:0;transition:opacity .3s}
+#si.open~.s-icon{opacity:1}
+
+/* Search results dropdown */
+#sr{position:absolute;top:calc(100% + 8px);right:0;width:340px;
+  background:var(--sur2);border:1px solid var(--brd2);border-radius:6px;
+  box-shadow:0 16px 40px rgba(0,0,0,.5);display:none;z-index:500;max-height:420px;overflow-y:auto}
+#sr.show{display:block}
+#sr::-webkit-scrollbar{width:3px}
+#sr::-webkit-scrollbar-thumb{background:var(--brd2);border-radius:2px}
+.sr-header{font-family:var(--mono);font-size:.5rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);padding:12px 16px 8px;
+  border-bottom:1px solid var(--brd)}
+.sr-item{padding:12px 16px;border-bottom:1px solid var(--brd);cursor:pointer;transition:background .15s}
+.sr-item:last-child{border:none}
+.sr-item:hover{background:var(--gold5)}
+.sr-bab{font-family:var(--mono);font-size:.5rem;letter-spacing:.15em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.sr-text{font-size:.85rem;color:var(--ink2);line-height:1.5}
+.sr-text mark{background:var(--gold4);color:var(--gold3);border-radius:2px;padding:0 2px}
+.sr-empty{padding:20px 16px;text-align:center;font-family:var(--mono);
+  font-size:.6rem;color:var(--dim);letter-spacing:.1em}
+
+/* Nav buttons */
+.nb{height:32px;padding:0 12px;border-radius:4px;
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--brd);background:transparent;color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+  transition:all .2s}
+.nb:hover{border-color:var(--gold);color:var(--gold2);background:var(--gold5)}
+.nb.act{border-color:var(--gold);color:var(--gold2);background:var(--gold4)}
+#fs-btns{display:flex;gap:3px}
+.fs-btn{height:28px;width:28px;border-radius:3px;
+  font-family:var(--mono);font-size:.7rem;border:1px solid var(--brd);
+  background:transparent;color:var(--muted);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.fs-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.fs-btn.act-fs{border-color:var(--gold);color:var(--gold2);background:var(--gold4)}
+#sb-tog{display:none}
+
+/* ═══ SIDEBAR ═══ */
+#sidebar{position:fixed;top:var(--nav-h);left:0;bottom:0;width:var(--sb-w);
+  background:var(--bg2);border-right:1px solid var(--brd);
+  overflow-y:auto;z-index:300;padding:24px 0;
+  transition:transform .3s ease,background .3s,border-color .3s}
+#sidebar::-webkit-scrollbar{width:3px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--brd2);border-radius:2px}
+#sidebar.closed{transform:translateX(-100%)}
+
+/* Sidebar sections */
+.sb-sec{margin-bottom:28px;padding:0 18px}
+.sb-lbl{font-family:var(--mono);font-size:.48rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+
+/* Reading progress */
+.sb-prog-row{display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:.55rem;color:var(--muted);margin-bottom:6px}
+.sb-bar{height:3px;background:var(--brd);border-radius:2px;overflow:hidden}
+.sb-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold3));
+  border-radius:2px;transition:width .5s ease;width:0%}
+
+/* TOC */
+.toc-item{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;
+  border-radius:4px;cursor:pointer;transition:background .2s,color .2s;
+  font-size:.88rem;color:var(--muted);line-height:1.4;
+  border:1px solid transparent}
+.toc-item:hover{background:var(--gold5);color:var(--ink2);border-color:var(--brd)}
+.toc-item.act{background:var(--gold4);color:var(--gold2);border-color:rgba(212,168,67,.2)}
+.toc-num{font-family:var(--mono);font-size:.48rem;letter-spacing:.12em;
+  color:var(--dim);margin-top:2px;flex-shrink:0;width:20px}
+.toc-item.act .toc-num{color:var(--gold)}
+.toc-title{font-size:.85rem}
+
+/* Bookmarks */
+.bm-item{display:flex;align-items:center;gap:8px;padding:7px 12px;
+  border-radius:4px;cursor:pointer;font-size:.82rem;color:var(--muted);
+  transition:background .2s;border:1px solid transparent}
+.bm-item:hover{background:var(--gold5);color:var(--ink2);border-color:var(--brd)}
+.bm-ico{color:var(--gold);font-size:.75rem;flex-shrink:0}
+.bm-txt{font-size:.78rem;line-height:1.4;flex:1}
+.bm-del{margin-left:auto;opacity:0;font-size:.65rem;color:var(--ruby);
+  background:none;border:none;padding:2px 5px;transition:opacity .2s}
+.bm-item:hover .bm-del{opacity:1}
+.bm-empty{font-family:var(--mono);font-size:.52rem;color:var(--dim);
+  letter-spacing:.1em;padding:8px 12px;font-style:italic}
+
+/* Reading stats */
+.stat-row{display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--brd);font-size:.8rem}
+.stat-row:last-child{border:none}
+.stat-label{color:var(--muted);font-family:var(--mono);font-size:.52rem;letter-spacing:.1em}
+.stat-val{color:var(--gold2);font-family:var(--mono);font-size:.62rem;font-weight:500}
+
+/* ═══ MAIN CONTENT ═══ */
+#main{margin-left:var(--sb-w);padding-top:var(--nav-h);transition:margin-left .3s}
+#main.full{margin-left:0}
+
+/* Focus mode */
+body.focus-mode #sidebar{transform:translateX(-100%)}
+body.focus-mode #main{margin-left:0}
+body.focus-mode #nav{opacity:0;pointer-events:none}
+body.focus-mode:hover #nav{opacity:1;pointer-events:auto}
+
+/* ═══ COVER ═══ */
+#cover{height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden}
+.cover-canvas{position:absolute;inset:0;z-index:0}
+.cover-inner{position:relative;z-index:2;text-align:center;
+  max-width:760px;padding:0 32px}
+.cover-label{font-family:var(--mono);font-size:.52rem;letter-spacing:.45em;
+  text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:28px;
+  animation:fadeUp .8s .3s both}
+.cover-title{font-family:var(--serif);font-size:clamp(4.5rem,13vw,10rem);
+  font-weight:900;line-height:.88;letter-spacing:-.03em;color:var(--ink);
+  animation:fadeUp .8s .5s both}
+.cover-title-ghost{display:block;color:transparent;
+  -webkit-text-stroke:1px rgba(212,168,67,.3)}
+.cover-div{width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:32px auto;animation:fadeIn .8s .9s both}
+.cover-sub{font-family:var(--body);font-style:italic;
+  font-size:clamp(.95rem,2.5vw,1.3rem);color:var(--muted);
+  line-height:1.75;max-width:480px;margin:0 auto;
+  animation:fadeUp .8s 1.1s both}
+.cover-meta{display:flex;gap:36px;justify-content:center;margin-top:40px;
+  animation:fadeUp .8s 1.3s both;flex-wrap:wrap}
+.cmeta{text-align:center}
+.cmeta-n{font-family:var(--serif);font-size:1.6rem;font-weight:700;
+  color:var(--ink);letter-spacing:-.02em;line-height:1}
+.cmeta-l{font-family:var(--mono);font-size:.48rem;color:var(--muted);
+  letter-spacing:.15em;text-transform:uppercase;margin-top:4px}
+.cover-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.44rem;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  animation:fadeIn 1s 1.8s both}
+.scroll-line{width:1px;height:50px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:wire 2.5s ease-in-out infinite}
+@keyframes wire{0%,100%{opacity:.2;transform:scaleY(.2);transform-origin:top}
+  50%{opacity:1;transform:scaleY(1);transform-origin:top}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ═══ CHAPTERS ═══ */
+.chapter{min-height:100vh;padding-bottom:100px;position:relative}
+.ch-banner{height:56vh;min-height:340px;display:flex;align-items:flex-end;
+  padding:0 72px 56px;position:relative;overflow:hidden}
+.ch-num{position:absolute;right:52px;top:50%;transform:translateY(-50%);
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(9rem,18vw,20rem);
+  color:transparent;-webkit-text-stroke:1px rgba(212,168,67,.08);
+  line-height:1;pointer-events:none;user-select:none}
+.ch-eye{font-family:var(--mono);font-size:.52rem;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:12px;
+  display:flex;align-items:center;gap:10px}
+.ch-eye::before{content:'';width:32px;height:1px;background:var(--gold);opacity:.5}
+.ch-h{font-family:var(--serif);font-size:clamp(2.2rem,5vw,4.4rem);
+  font-weight:900;line-height:.95;letter-spacing:-.03em;color:var(--ink)}
+.ch-h em{font-style:italic;color:var(--gold2)}
+.ch-tag{font-family:var(--body);font-style:italic;font-size:.95rem;
+  color:var(--muted);margin-top:12px;max-width:520px;line-height:1.7}
+
+/* Chapter reading time badge */
+.ch-rtime{position:absolute;top:24px;left:72px;
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--dim);
+  background:var(--bg4);border:1px solid var(--brd);
+  padding:5px 12px;border-radius:20px;
+  display:flex;align-items:center;gap:7px}
+.ch-rtime-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.6}
+
+/* Bookmark btn per chapter */
+.ch-bm-btn{position:absolute;top:20px;right:72px;
+  background:none;border:1px solid var(--brd);border-radius:4px;
+  color:var(--dim);font-size:.8rem;padding:5px 10px;
+  transition:all .2s;font-family:var(--mono);font-size:.5rem;
+  letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.ch-bm-btn:hover{border-color:var(--gold);color:var(--gold2);background:var(--gold5)}
+.ch-bm-btn.bm-active{border-color:var(--gold);color:var(--gold2);background:var(--gold4)}
+
+/* Chapter body */
+.ch-body{padding:0 72px;max-width:860px}
+.ch-sep{height:1px;background:linear-gradient(90deg,transparent,var(--brd),transparent);margin:0 72px}
+.ornament{width:36px;height:36px;margin:52px 0;position:relative}
+.ornament::before,.ornament::after{content:'';position:absolute;inset:0;
+  border:1px solid rgba(212,168,67,.25)}
+.ornament::after{transform:rotate(45deg)}
+
+/* Text */
+.lead{font-size:1.15rem;line-height:2;color:var(--ink2);margin-bottom:32px;font-style:italic}
+.body-t{font-size:1rem;line-height:2;color:var(--muted);margin-bottom:22px}
+.body-t strong{color:var(--ink2);font-weight:600}
+.body-t em{color:var(--ink2);font-style:italic}
+
+/* Pull quote */
+.pq{border-left:2px solid var(--gold);padding:22px 32px;margin:44px 0;
+  background:var(--gold5);position:relative}
+.pq::before{content:'\201C';position:absolute;top:-16px;left:20px;
+  font-family:var(--serif);font-size:5rem;color:var(--gold);opacity:.15;line-height:1}
+.pq-t{font-family:var(--serif);font-size:1.15rem;font-style:italic;
+  color:var(--ink);line-height:1.75}
+.pq-c{font-family:var(--mono);font-size:.5rem;letter-spacing:.15em;
+  color:var(--gold);margin-top:10px;text-transform:uppercase}
+
+/* Cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:14px;margin:44px 0}
+.card{background:var(--sur);border:1px solid var(--brd);
+  border-top:2px solid var(--card-col,var(--gold));
+  padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);
+  box-shadow:0 12px 36px rgba(0,0,0,.4);border-color:rgba(212,168,67,.25)}
+.card-n{font-family:var(--mono);font-size:.48rem;letter-spacing:.2em;
+  color:var(--dim);margin-bottom:14px}
+.card-ico{font-size:1.6rem;margin-bottom:12px;display:block}
+.card-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;
+  color:var(--ink);margin-bottom:8px;line-height:1.25}
+.card-desc{font-family:var(--body);font-size:.85rem;color:var(--muted);line-height:1.85}
+.card-key{font-family:var(--mono);font-size:.5rem;
+  color:var(--card-col,var(--gold));margin-top:12px;letter-spacing:.1em;
+  text-transform:uppercase;border-top:1px solid var(--brd);padding-top:10px}
+
+/* Timeline */
+.timeline{margin:44px 0;position:relative}
+.timeline::before{content:'';position:absolute;left:24px;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.tl-i{padding:0 0 44px 64px;position:relative}
+.tl-dot{position:absolute;left:19px;top:4px;width:11px;height:11px;
+  border:2px solid var(--gold);background:var(--bg);transform:rotate(45deg)}
+.tl-yr{font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;
+  color:var(--gold);margin-bottom:7px}
+.tl-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;
+  color:var(--ink);margin-bottom:7px}
+.tl-desc{font-family:var(--body);font-size:.9rem;color:var(--muted);line-height:1.85}
+.tl-tags{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.tl-tag{font-family:var(--mono);font-size:.48rem;letter-spacing:.1em;
+  color:var(--gold);background:var(--gold5);
+  border:1px solid rgba(212,168,67,.18);padding:3px 9px;text-transform:uppercase;border-radius:2px}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;margin:40px 0;font-size:.88rem}
+.tbl th{font-family:var(--mono);font-size:.5rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gold);padding:12px 16px;
+  border-bottom:1px solid rgba(212,168,67,.2);text-align:left;font-weight:400}
+.tbl td{font-family:var(--body);color:var(--muted);padding:12px 16px;
+  border-bottom:1px solid var(--brd);line-height:1.65}
+.tbl tr:hover td{background:var(--gold5);color:var(--ink2)}
+.tbl td:first-child{color:var(--ink2);font-weight:600;font-family:var(--serif)}
+
+/* Day 847 box */
+.d847{background:linear-gradient(135deg,#1a0305,#2d0810);
+  padding:52px;margin:44px 0;position:relative;overflow:hidden;
+  border:1px solid rgba(155,35,53,.2)}
+.d847::before{content:'847';position:absolute;right:-10px;bottom:-20px;
+  font-family:var(--serif);font-size:13rem;font-weight:900;
+  color:rgba(255,255,255,.03);line-height:1;pointer-events:none}
+.d847-lbl{font-family:var(--mono);font-size:.5rem;letter-spacing:.28em;
+  text-transform:uppercase;color:rgba(255,120,120,.4);margin-bottom:14px}
+.d847-title{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.6rem);
+  font-weight:900;color:#fff;line-height:1.15;margin-bottom:16px}
+.d847-body{font-family:var(--body);font-size:.95rem;
+  color:rgba(255,255,255,.6);line-height:1.95;max-width:580px}
+
+/* Habits 2-col */
+.h2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:40px 0}
+.hcard{background:var(--sur);border:1px solid var(--brd);
+  padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s}
+.hcard:hover{border-color:rgba(212,168,67,.2)}
+.hcard-ico{font-size:1.3rem;flex-shrink:0;margin-top:1px}
+.hcard-title{font-family:var(--serif);font-size:.9rem;font-weight:700;
+  color:var(--ink);margin-bottom:4px}
+.hcard-desc{font-size:.82rem;color:var(--muted);line-height:1.75}
+
+/* Final */
+#final-sec{background:linear-gradient(160deg,var(--bg) 0%,var(--bg3) 100%)}
+.final-c{text-align:center;max-width:640px;margin:0 auto;padding:100px 32px}
+.final-roman{font-family:var(--serif);font-size:clamp(4rem,10vw,8rem);
+  font-weight:900;color:transparent;
+  -webkit-text-stroke:1px rgba(212,168,67,.15);line-height:1;margin-bottom:28px}
+.final-title{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:900;color:var(--ink);line-height:1.2;margin-bottom:22px}
+.final-body{font-family:var(--body);font-style:italic;font-size:1rem;
+  color:var(--muted);line-height:2;margin-bottom:44px}
+.final-sig{font-family:var(--mono);font-size:.5rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold);opacity:.55}
+
+/* Footer */
+footer{padding:48px 72px;border-top:1px solid var(--brd);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px}
+.ft-title{font-family:var(--serif);font-size:1.1rem;font-weight:900;color:var(--ink)}
+.ft-title span{color:var(--gold)}
+.ft-copy{font-family:var(--mono);font-size:.48rem;color:var(--dim);letter-spacing:.12em}
+
+/* Back to top */
+#btt{position:fixed;bottom:24px;right:24px;z-index:500;
+  width:42px;height:42px;border-radius:6px;
+  background:var(--sur2);border:1px solid var(--brd);
+  color:var(--muted);font-size:.85rem;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .3s,transform .3s,border-color .2s,color .2s;
+  pointer-events:none;display:flex;align-items:center;justify-content:center}
+#btt.show{opacity:1;transform:none;pointer-events:auto}
+#btt:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* Chapter nav */
+.ch-nav{display:flex;justify-content:space-between;gap:12px;
+  padding:48px 72px;border-top:1px solid var(--brd)}
+.ch-nav-btn{display:flex;flex-direction:column;gap:5px;padding:16px 20px;
+  border:1px solid var(--brd);border-radius:6px;
+  transition:border-color .2s,background .2s;max-width:260px;background:var(--sur)}
+.ch-nav-btn:hover{border-color:var(--gold);background:var(--gold5)}
+.ch-nav-lbl{font-family:var(--mono);font-size:.48rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--dim)}
+.ch-nav-name{font-family:var(--serif);font-size:.95rem;color:var(--ink2);
+  line-height:1.3;font-weight:600}
+
+/* Highlight from search */
+.hl-found{background:rgba(212,168,67,.2);border-radius:3px;
+  outline:2px solid rgba(212,168,67,.5);transition:background .5s}
+
+/* Focus mode overlay */
+#focus-msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--dim);
+  background:var(--sur);border:1px solid var(--brd);
+  padding:8px 20px;border-radius:20px;
+  opacity:0;transition:opacity .4s;pointer-events:none;z-index:600}
+#focus-msg.show{opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:none}
+  #main{margin-left:0}
+  #main.full{margin-left:0}
+  #sb-tog{display:flex}
+  .ch-banner,.ch-body,.ch-nav,.ch-sep{padding-left:24px;padding-right:24px}
+  .ch-num{display:none}
+  .ch-rtime,.ch-bm-btn{left:24px}
+  .ch-bm-btn{right:24px}
+  footer{padding:40px 24px}
+  #si.open{width:160px}
+  #sr{width:280px}
+  .h2col{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .d847{padding:32px 22px}
+}
+@media(max-width:540px){
+  .cover-title{font-size:4rem}
+  .cover-meta{gap:20px}
+  #fs-btns,.nb:not(#sb-tog):not(#focus-btn):not(#theme-btn){display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">
+    <div>
+      <div class="nav-brand-title">SUPE<span>RIOR</span></div>
+      <div class="nav-brand-sub">Buku Digital</div>
+    </div>
+  </div>
+  <div class="nav-r">
+    <!-- Search -->
+    <div id="sw">
+      <input type="text" id="si" placeholder="Cari dalam buku..." autocomplete="off">
+      <span class="s-icon">&#128269;</span>
+      <div id="sr"></div>
+    </div>
+    <!-- Font size -->
+    <div id="fs-btns">
+      <button class="fs-btn" onclick="setFS(-1)" title="Perkecil">A&#8722;</button>
+      <button class="fs-btn act-fs" onclick="setFS(0)" title="Normal">A</button>
+      <button class="fs-btn" onclick="setFS(1)" title="Perbesar">A+</button>
+    </div>
+    <!-- Theme -->
+    <button class="nb" id="theme-btn" onclick="toggleTheme()" title="Mode terang/gelap">Gelap</button>
+    <!-- Focus mode -->
+    <button class="nb" id="focus-btn" onclick="toggleFocus()" title="Mode fokus">Mode Fokus</button>
+    <!-- Sidebar toggle (mobile) -->
+    <button class="nb" id="sb-tog" onclick="toggleSB()">&#9776; Bab</button>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <!-- Reading progress -->
+  <div class="sb-sec">
+    <div class="sb-lbl">Progress Membaca</div>
+    <div class="sb-prog-row"><span>Keseluruhan</span><span id="pct-txt">0%</span></div>
+    <div class="sb-bar"><div class="sb-fill" id="sb-fill"></div></div>
+  </div>
+
+  <!-- Stats -->
+  <div class="sb-sec">
+    <div class="sb-lbl">Informasi Buku</div>
+    <div class="stat-row">
+      <span class="stat-label">Total Bab</span>
+      <span class="stat-val">6 Bab</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Estimasi Baca</span>
+      <span class="stat-val">~28 Menit</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Sumber</span>
+      <span class="stat-val">3 AI</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Tahun</span>
+      <span class="stat-val">2026</span>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="sb-sec">
+    <div class="sb-lbl">Daftar Bab</div>
+    <div id="toc">
+      <div class="toc-item act" onclick="goTo('cover')">
+        <span class="toc-num">&#9670;</span>
+        <span class="toc-title">Halaman Sampul</span>
+      </div>
+      <div class="toc-item" onclick="goTo('ch1')">
+        <span class="toc-num">01</span>
+        <span class="toc-title">Fondasi Segalanya</span>
+      </div>
+      <div class="toc-item" onclick="goTo('ch2')">
+        <span class="toc-num">02</span>
+        <span class="toc-title">Cara Berpikir</span>
+      </div>
+      <div class="toc-item" onclick="goTo('ch3')">
+        <span class="toc-num">03</span>
+        <span class="toc-title">Sistem Leverage</span>
+      </div>
+      <div class="toc-item" onclick="goTo('ch4')">
+        <span class="toc-num">04</span>
+        <span class="toc-title">Peta 5 Tahun</span>
+      </div>
+      <div class="toc-item" onclick="goTo('ch5')">
+        <span class="toc-num">05</span>
+        <span class="toc-title">Hari ke-847</span>
+      </div>
+      <div class="toc-item" onclick="goTo('final-sec')">
+        <span class="toc-num">&#8734;</span>
+        <span class="toc-title">Penutup</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookmarks -->
+  <div class="sb-sec">
+    <div class="sb-lbl">Bookmark</div>
+    <div id="bm-list"><div class="bm-empty">Belum ada bookmark. Klik tombol &#9733; di setiap bab.</div></div>
+  </div>
+</nav>
+
+<!-- FOCUS MSG -->
+<div id="focus-msg">Tekan ESC untuk keluar mode fokus</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<!-- COVER -->
+<section id="cover">
+  <canvas id="cvs" class="cover-canvas"></canvas>
+  <div class="cover-inner">
+    <div class="cover-label">Sintesis tiga kecerdasan buatan terbaik dunia</div>
+    <div class="cover-title">
+      SUPE<span class="cover-title-ghost">RIOR</span>
+    </div>
+    <div class="cover-div"></div>
+    <div class="cover-sub">Panduan Lengkap Menjadi Manusia Terbaik &mdash; dan Bertahan Selama 5 Tahun</div>
+    <div class="cover-meta">
+      <div class="cmeta"><div class="cmeta-n">6</div><div class="cmeta-l">Bab Utama</div></div>
+      <div class="cmeta"><div class="cmeta-n">~28</div><div class="cmeta-l">Menit Baca</div></div>
+      <div class="cmeta"><div class="cmeta-n">3</div><div class="cmeta-l">Sumber AI</div></div>
+      <div class="cmeta"><div class="cmeta-n">5</div><div class="cmeta-l">Tahun Rancangan</div></div>
+    </div>
+  </div>
+  <div class="cover-scroll">
+    <div class="scroll-line"></div>
+    <span>Mulai Membaca</span>
+  </div>
+</section>
+
+<!-- BAB 1 -->
+<section id="ch1" class="chapter" data-ch="1">
+  <div class="ch-banner" style="background:linear-gradient(160deg,var(--bg) 0%,#1a1200 100%)">
+    <div class="ch-num">01</div>
+    <div class="ch-rtime"><div class="ch-rtime-dot"></div>~5 menit</div>
+    <button class="ch-bm-btn" onclick="toggleBM('ch1','Fondasi Segalanya')">&#9733; Simpan</button>
+    <div>
+      <div class="ch-eye">Bab Pertama</div>
+      <h2 class="ch-h">Fondasi<br><em>Segalanya.</em></h2>
+      <p class="ch-tag">Sebelum menjadi superior, pastikan bangunanmu tidak runtuh dari dalam.</p>
+    </div>
+  </div>
+  <div class="ch-body">
+    <div class="ornament"></div>
+    <p class="lead">Bayangkan membangun gedung pencakar langit di atas pasir. Tidak peduli seberapa megah arsitekturnya &mdash; ia akan runtuh. Kesuperioran yang bertahan 5 tahun butuh tiga fondasi yang tidak bisa dikompromikan.</p>
+    <div class="cards">
+      <div class="card" style="--card-col:#d4a843">
+        <div class="card-n">Fondasi 01</div>
+        <span class="card-ico">&#127963;&#65039;</span>
+        <div class="card-title">Kesehatan Fisik &amp; Energi</div>
+        <div class="card-desc">Tidur 7&ndash;8 jam tanpa kompromi. Olahraga 3&ndash;4x seminggu. Makan bersih berbasis sains. Bukan untuk tampilan &mdash; tapi karena otak yang lelah tidak bisa berpikir jernih. Orang yang tidak bisa berpikir jernih tidak bisa menjadi superior.</div>
+        <div class="card-key">Tidur &middot; Gerak &middot; Nutrisi</div>
+      </div>
+      <div class="card" style="--card-col:#60a8e8">
+        <div class="card-n">Fondasi 02</div>
+        <span class="card-ico">&#129516;</span>
+        <div class="card-title">Optimasi Biologis Berbasis Data</div>
+        <div class="card-desc">Pantau variabilitas detak jantung (HRV), kualitas tidur REM, dan energi harian. Keputusan fisik tidak didasarkan pada perasaan semata, melainkan pada pola terukur. Cegah burnout sebelum terjadi &mdash; bukan setelah.</div>
+        <div class="card-key">HRV &middot; Pola Tidur &middot; Energi Harian</div>
+      </div>
+      <div class="card" style="--card-col:#60e8a0">
+        <div class="card-n">Fondasi 03</div>
+        <span class="card-ico">&#129472;</span>
+        <div class="card-title">Pengelolaan Emosi &amp; Pikiran</div>
+        <div class="card-desc">Mayoritas orang gagal bukan karena kurang pintar &mdash; tapi karena tidak bisa mengelola rasa takut, malas, dan ego. Manusia superior bukan yang tidak punya emosi, tapi yang emosinya tidak mengendalikan keputusan.</div>
+        <div class="card-key">Stoikisme &middot; Kesadaran Diri &middot; Ketahanan Mental</div>
+      </div>
+    </div>
+    <div class="pq">
+      <div class="pq-t">&ldquo;Sistem terbaik adalah yang tetap berjalan bahkan di hari terburukmu. Bukan yang sempurna di atas kertas.&rdquo;</div>
+      <div class="pq-c">&mdash; Sintesis dari Claude, Gemini, ChatGPT</div>
+    </div>
+    <p class="body-t">Gemini menyebutnya <strong>&ldquo;optimasi biologis kuasi-mekanikal&rdquo;</strong> &mdash; mengukur setiap metrik tubuh seperti mesin. ChatGPT menyebutnya <strong>&ldquo;longevity science&rdquo;</strong>. Claude lebih sederhana: <em>tidur cukup, makan bersih, gerak rutin.</em></p>
+    <p class="body-t">Ketiganya sepakat: <strong>tanpa fondasi fisik yang kuat, semua pilar lainnya adalah gedung di atas pasir.</strong> Tidak ada mental model yang bisa menggantikan tubuh yang kelelahan.</p>
+  </div>
+  <div class="ch-nav">
+    <div></div>
+    <a class="ch-nav-btn" href="#ch2">
+      <span class="ch-nav-lbl">Bab Berikutnya &rarr;</span>
+      <span class="ch-nav-name">02 &mdash; Cara Berpikir</span>
+    </a>
+  </div>
+</section>
+<div class="ch-sep"></div>
+
+<!-- BAB 2 -->
+<section id="ch2" class="chapter" data-ch="2">
+  <div class="ch-banner" style="background:linear-gradient(160deg,var(--bg) 0%,#001220 100%)">
+    <div class="ch-num">02</div>
+    <div class="ch-rtime"><div class="ch-rtime-dot"></div>~7 menit</div>
+    <button class="ch-bm-btn" onclick="toggleBM('ch2','Cara Berpikir')">&#9733; Simpan</button>
+    <div>
+      <div class="ch-eye">Bab Kedua</div>
+      <h2 class="ch-h">Cara<br><em>Berpikir.</em></h2>
+      <p class="ch-tag">Orang biasa berpikir linier. Manusia superior memecahkan masalah dari berbagai sudut sekaligus.</p>
+    </div>
+  </div>
+  <div class="ch-body">
+    <div class="ornament"></div>
+    <p class="lead">Informasi tidak membuat kamu superior &mdash; dunia sudah penuh informasi. Yang membuat superior adalah <em>bagaimana kamu memproses dan menghubungkan</em> informasi itu menjadi keputusan yang lebih baik dari 95% orang.</p>
+    <div class="cards">
+      <div class="card" style="--card-col:#e8c060">
+        <div class="card-n">Mental Model 01</div>
+        <span class="card-ico">&#127922;</span>
+        <div class="card-title">Probabilistic Thinking</div>
+        <div class="card-desc">Hidup bukan soal benar atau salah &mdash; tapi soal probabilitas. Berpikir dalam persentase kemungkinan membuat keputusanmu lebih akurat dan tidak mudah hancur saat kenyataan berbeda dari ekspektasi.</div>
+        <div class="card-key">Statistik Dasar &middot; Kalkulasi Risiko</div>
+      </div>
+      <div class="card" style="--card-col:#e87060">
+        <div class="card-n">Mental Model 02</div>
+        <span class="card-ico">&#128301;</span>
+        <div class="card-title">Second-Order Thinking</div>
+        <div class="card-desc">Orang biasa berpikir: &ldquo;Apa konsekuensi tindakan ini?&rdquo; Manusia superior berpikir: &ldquo;Apa konsekuensi dari konsekuensinya?&rdquo; Perubahan kecil hari ini bisa berdampak eksponensial dalam 3 tahun.</div>
+        <div class="card-key">Efek Domino &middot; Berpikir Jangka Panjang</div>
+      </div>
+      <div class="card" style="--card-col:#a060e8">
+        <div class="card-n">Mental Model 03</div>
+        <span class="card-ico">&#128300;</span>
+        <div class="card-title">First Principles Thinking</div>
+        <div class="card-desc">Urai masalah hingga ke asumsi paling dasarnya, lalu bangun ulang dari sana. Ini cara Elon Musk merancang roket lebih murah &mdash; bukan dengan meniru industri, tapi menghancurkan asumsinya.</div>
+        <div class="card-key">Dekonstruksi &middot; Rekonstruksi Asumsi</div>
+      </div>
+      <div class="card" style="--card-col:#60e8a0">
+        <div class="card-n">Mental Model 04</div>
+        <span class="card-ico">&#9881;&#65039;</span>
+        <div class="card-title">Systems Thinking</div>
+        <div class="card-desc">Setiap komponen hidupmu saling terhubung. Perubahan tidur mempengaruhi fokus, keputusan, dan hubungan. Berpikir dalam sistem &mdash; bukan kejadian terpisah yang tidak berkaitan.</div>
+        <div class="card-key">Keterhubungan &middot; Loop Umpan Balik</div>
+      </div>
+      <div class="card" style="--card-col:#60b8e8">
+        <div class="card-n">Mental Model 05</div>
+        <span class="card-ico">&#129710;</span>
+        <div class="card-title">Inversion (Pembalikan)</div>
+        <div class="card-desc">Alih-alih &ldquo;bagaimana aku bisa sukses?&rdquo;, tanya: &ldquo;apa yang pasti akan membuatku gagal?&rdquo; Lalu hindari itu. Charlie Munger menyebut ini kunci kebijaksanaan yang paling sering diremehkan.</div>
+        <div class="card-key">Logika Terbalik &middot; Menghindari Kegagalan</div>
+      </div>
+      <div class="card" style="--card-col:#e8a060">
+        <div class="card-n">Mental Model 06</div>
+        <span class="card-ico">&#129504;</span>
+        <div class="card-title">Meta-Learning</div>
+        <div class="card-desc">Ilmu spesifik akan usang. Yang tidak pernah usang adalah kemampuan belajar hal baru 3&times; lebih cepat dari rata-rata. Ini keunggulan asimetris yang paling tahan lama &mdash; berlaku di bidang apapun.</div>
+        <div class="card-key">Spaced Repetition &middot; Active Recall &middot; Deliberate Practice</div>
+      </div>
+    </div>
+    <div class="pq">
+      <div class="pq-t">&ldquo;Orang yang bisa berpikir jernih akan selalu lebih unggul dari yang hanya punya banyak informasi. Di era AI, cara berpikir adalah satu-satunya yang belum bisa sepenuhnya didelegasikan.&rdquo;</div>
+      <div class="pq-c">&mdash; Prinsip yang disepakati ketiganya</div>
+    </div>
+    <p class="body-t">Tiga AI sepakat: <strong>penguasaan cara berpikir lebih berharga dari penguasaan satu bidang ilmu.</strong> Bidang ilmu bisa usang. Cara berpikir yang baik selalu relevan.</p>
+    <p class="body-t">Referensi konsensus: <em>Thinking, Fast and Slow</em> (Kahneman), <em>Poor Charlie&rsquo;s Almanack</em> (Munger), dan <em>Deep Work</em> (Newport) &mdash; bahwa fokus mendalam bukan kemewahan, tapi keunggulan kompetitif di era distraksi.</p>
+  </div>
+  <div class="ch-nav">
+    <a class="ch-nav-btn" href="#ch1">
+      <span class="ch-nav-lbl">&larr; Bab Sebelumnya</span>
+      <span class="ch-nav-name">01 &mdash; Fondasi Segalanya</span>
+    </a>
+    <a class="ch-nav-btn" href="#ch3">
+      <span class="ch-nav-lbl">Bab Berikutnya &rarr;</span>
+      <span class="ch-nav-name">03 &mdash; Sistem Leverage</span>
+    </a>
+  </div>
+</section>
+<div class="ch-sep"></div>
+
+<!-- BAB 3 -->
+<section id="ch3" class="chapter" data-ch="3">
+  <div class="ch-banner" style="background:linear-gradient(160deg,var(--bg) 0%,#001a0e 100%)">
+    <div class="ch-num">03</div>
+    <div class="ch-rtime"><div class="ch-rtime-dot"></div>~5 menit</div>
+    <button class="ch-bm-btn" onclick="toggleBM('ch3','Sistem Leverage')">&#9733; Simpan</button>
+    <div>
+      <div class="ch-eye">Bab Ketiga</div>
+      <h2 class="ch-h">Sistem<br><em>Leverage.</em></h2>
+      <p class="ch-tag">Manusia dibatasi 24 jam. Manusia superior membangun sistem yang bekerja bahkan saat ia tidur.</p>
+    </div>
+  </div>
+  <div class="ch-body">
+    <div class="ornament"></div>
+    <p class="lead">Kesuperioran individual ada batasnya. Yang benar-benar memisahkan manusia top 1% adalah kemampuan mereka membangun <em>sistem yang melipatgandakan usaha</em> &mdash; modal, teknologi, jaringan, dan keahlian teknis.</p>
+    <div class="h2col">
+      <div class="hcard"><div class="hcard-ico">&#128187;</div><div><div class="hcard-title">Teknologi sebagai Leverage</div><div class="hcard-desc">Kuasai AI, Python, otomasi, dan analisis data. Satu orang dengan teknologi bisa menghasilkan output seperti 100 orang. Ini bukan hiperbola &mdash; ini realita era sekarang.</div></div></div>
+      <div class="hcard"><div class="hcard-ico">&#128200;</div><div><div class="hcard-title">Modal &amp; Compounding</div><div class="hcard-desc">Pahami bunga majemuk. Alokasikan modal pada aset yang tumbuh sendiri. Jangan bekerja keras untuk sesuatu yang bisa didelegasikan kepada sistem atau perangkat lunak.</div></div></div>
+      <div class="hcard"><div class="hcard-ico">&#129309;</div><div><div class="hcard-title">Jaringan yang Tulus</div><div class="hcard-desc">Berteman dengan orang yang lebih pintar. Bantu tanpa motif langsung. Peluang terbaik dalam sejarah hampir selalu datang dari jaringan manusia, bukan usaha solo.</div></div></div>
+      <div class="hcard"><div class="hcard-ico">&#128483;&#65039;</div><div><div class="hcard-title">Komunikasi &amp; Pengaruh</div><div class="hcard-desc">Ide brilian yang tidak bisa dikomunikasikan tidak ada nilainya. Menulis jelas, berbicara meyakinkan, negosiasi, dan persuasi berbasis psikologi perilaku.</div></div></div>
+      <div class="hcard"><div class="hcard-ico">&#127974;</div><div><div class="hcard-title">Literasi Keuangan</div><div class="hcard-desc">Tidak perlu jadi ahli investasi. Cukup: jangan habiskan lebih dari yang masuk, pahami cara uang bekerja, dan jangan bergantung pada satu sumber penghasilan.</div></div></div>
+      <div class="hcard"><div class="hcard-ico">&#9889;</div><div><div class="hcard-title">Deep Work Harian</div><div class="hcard-desc">4&ndash;6 jam kerja mendalam tanpa distraksi setiap hari. Bukan 12 jam sibuk tapi tidak produktif. Deliberate practice pada satu keahlian inti hingga level langka.</div></div></div>
+    </div>
+    <div class="pq">
+      <div class="pq-t">&ldquo;Jangan bekerja keras untuk hal yang bisa didelegasikan kepada sistem. Investasikan energimu hanya pada hal yang benar-benar membutuhkan keunikan manusiamu.&rdquo;</div>
+      <div class="pq-c">&mdash; Gemini, dirangkum</div>
+    </div>
+    <p class="body-t">ChatGPT menekankan <strong>&ldquo;1 orang dengan teknologi bisa menghasilkan output seperti 100 orang&rdquo;</strong>. Gemini menyebutnya <em>&ldquo;leverage absolut&rdquo;</em>. Claude menambahkan dimensi yang sering dilupakan: <strong>jaringan yang tulus jauh lebih kuat dari semua leverage teknis dalam jangka panjang.</strong></p>
+  </div>
+  <div class="ch-nav">
+    <a class="ch-nav-btn" href="#ch2"><span class="ch-nav-lbl">&larr; Bab Sebelumnya</span><span class="ch-nav-name">02 &mdash; Cara Berpikir</span></a>
+    <a class="ch-nav-btn" href="#ch4"><span class="ch-nav-lbl">Bab Berikutnya &rarr;</span><span class="ch-nav-name">04 &mdash; Peta 5 Tahun</span></a>
+  </div>
+</section>
+<div class="ch-sep"></div>
+
+<!-- BAB 4 -->
+<section id="ch4" class="chapter" data-ch="4">
+  <div class="ch-banner" style="background:linear-gradient(160deg,var(--bg) 0%,#1a0800 100%)">
+    <div class="ch-num">04</div>
+    <div class="ch-rtime"><div class="ch-rtime-dot"></div>~6 menit</div>
+    <button class="ch-bm-btn" onclick="toggleBM('ch4','Peta 5 Tahun')">&#9733; Simpan</button>
+    <div>
+      <div class="ch-eye">Bab Keempat</div>
+      <h2 class="ch-h">Peta<br><em>5 Tahun.</em></h2>
+      <p class="ch-tag">Tanpa peta, kamu hanya berjalan. Dengan peta, kamu bergerak dengan tujuan.</p>
+    </div>
+  </div>
+  <div class="ch-body">
+    <div class="ornament"></div>
+    <p class="lead">Kesuperioran bukan kejadian &mdash; tapi proses yang dirancang. Berikut peta yang disintesis dari roadmap ChatGPT, sistem Gemini, dan kejujuran Claude, disesuaikan untuk siapapun yang memulai dari titik apapun.</p>
+    <div class="timeline">
+      <div class="tl-i">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">Tahun 01 &mdash; Fondasi Total</div>
+        <div class="tl-title">Bangun yang Tidak Bisa Runtuh</div>
+        <div class="tl-desc">Prioritas mutlak: kesehatan optimal, rutinitas tidur konsisten, olahraga yang bisa dipertahankan. Mulai belajar teknologi dasar (Python atau AI tools). Baca minimal 1 buku mental model per bulan. Jangan terburu-buru naik &mdash; pastikan pondasinya kokoh dulu.</div>
+        <div class="tl-tags"><span class="tl-tag">Kesehatan</span><span class="tl-tag">Rutinitas</span><span class="tl-tag">Teknologi Dasar</span></div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">Tahun 02 &mdash; Keahlian Inti</div>
+        <div class="tl-title">Perdalam Satu Skill Sampai Level Langka</div>
+        <div class="tl-desc">Pilih satu keahlian teknis dan kuasai sampai level yang tidak banyak orang mau bayar usahanya. Bangun proyek nyata yang bisa dilihat orang lain. Mulai membangun jaringan tulus di bidang tersebut. Investasi kecil pertama untuk memahami cara uang bekerja.</div>
+        <div class="tl-tags"><span class="tl-tag">Keahlian Mendalam</span><span class="tl-tag">Proyek Nyata</span><span class="tl-tag">Jaringan Awal</span></div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">Tahun 03 &mdash; Sistem &amp; Leverage</div>
+        <div class="tl-title">Buat Sesuatu yang Bekerja Tanpa Kamu</div>
+        <div class="tl-desc">Bangun sistem otomasi pertama &mdash; bisa bisnis kecil, produk digital, atau investasi pasif. Perluas jaringan. Mulai mendelegasikan hal yang tidak membutuhkan keunikanmu. Jadikan deep work sebagai non-negosiabel harian.</div>
+        <div class="tl-tags"><span class="tl-tag">Sistem Pasif</span><span class="tl-tag">Otomasi</span><span class="tl-tag">Delegasi</span></div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">Tahun 04 &mdash; Pengaruh &amp; Modal</div>
+        <div class="tl-title">Perluasan yang Bermakna</div>
+        <div class="tl-desc">Perluas pengaruh melalui tulisan, komunitas, atau kepemimpinan nyata. Bangun modal yang mengalami compounding. Jadilah orang yang orang lain ingin ajak berkolaborasi &mdash; bukan karena kamu butuh mereka, tapi karena kamu memberi nilai nyata.</div>
+        <div class="tl-tags"><span class="tl-tag">Pengaruh</span><span class="tl-tag">Modal</span><span class="tl-tag">Kepemimpinan</span></div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">Tahun 05 &mdash; Konsolidasi</div>
+        <div class="tl-title">Menjadi Versi Terbaik yang Bisa Bertahan</div>
+        <div class="tl-desc">Audit menyeluruh: apa yang berhasil, apa yang harus dilepas, apa yang perlu diperbarui. Bangun visi 10&ndash;20 tahun ke depan. Superioritas bukan tujuan akhir &mdash; ia adalah kualitas hidup yang terus diperbarui dan dipilih ulang setiap hari.</div>
+        <div class="tl-tags"><span class="tl-tag">Audit Diri</span><span class="tl-tag">Visi Jangka Panjang</span><span class="tl-tag">Keberlanjutan</span></div>
+      </div>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>Aspek</th><th>Claude</th><th>Gemini</th><th>ChatGPT</th></tr></thead>
+      <tbody>
+        <tr><td>Pendekatan</td><td>Fondasi &amp; karakter</td><td>Sistem &amp; metrik</td><td>Roadmap komprehensif</td></tr>
+        <tr><td>Kekuatan</td><td>Jujur &amp; realistis</td><td>Framing sistematis</td><td>Paling lengkap</td></tr>
+        <tr><td>Teknologi</td><td>Disebutkan sekilas</td><td>Leverage utama</td><td>Pilar tersendiri</td></tr>
+        <tr><td>Emosi</td><td>Dikelola bijak</td><td>Dikontrol dingin</td><td>Disiplin &amp; filsafat</td></tr>
+        <tr><td>Yang unik</td><td>Hari ke-847</td><td>Optimasi biologis</td><td>Blueprint 5 tahun</td></tr>
+        <tr><td>Cocok untuk</td><td>Mulai hari ini</td><td>Tipe sistematis</td><td>Tipe perencana</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ch-nav">
+    <a class="ch-nav-btn" href="#ch3"><span class="ch-nav-lbl">&larr; Bab Sebelumnya</span><span class="ch-nav-name">03 &mdash; Sistem Leverage</span></a>
+    <a class="ch-nav-btn" href="#ch5"><span class="ch-nav-lbl">Bab Berikutnya &rarr;</span><span class="ch-nav-name">05 &mdash; Hari ke-847</span></a>
+  </div>
+</section>
+<div class="ch-sep"></div>
+
+<!-- BAB 5 -->
+<section id="ch5" class="chapter" data-ch="5">
+  <div class="ch-banner" style="background:linear-gradient(160deg,var(--bg) 0%,#1a001a 100%)">
+    <div class="ch-num">05</div>
+    <div class="ch-rtime"><div class="ch-rtime-dot"></div>~5 menit</div>
+    <button class="ch-bm-btn" onclick="toggleBM('ch5','Hari ke-847')">&#9733; Simpan</button>
+    <div>
+      <div class="ch-eye">Bab Kelima</div>
+      <h2 class="ch-h">Hari<br><em>ke-847.</em></h2>
+      <p class="ch-tag">Pertanyaan yang tidak dijawab oleh satu pun roadmap yang ada di dunia.</p>
+    </div>
+  </div>
+  <div class="ch-body">
+    <div class="ornament"></div>
+    <p class="lead">Hari ke-847 adalah sekitar 2,3 tahun setelah kamu memulai perjalanan ini. Semua blueprint yang indah sudah kamu baca. Minggu pertama kamu semangat. Bulan pertama kamu konsisten. Tahun pertama kamu bangga. Tapi hari ke-847&hellip;</p>
+    <div class="d847">
+      <div class="d847-lbl">Skenario Nyata &middot; Hari 847</div>
+      <div class="d847-title">Tidak ada yang melihat.<br>Progress terasa tidak ada.<br>Semua sistem terasa sia-sia.</div>
+      <div class="d847-body">Kamu lelah. Motivasi habis sejak bulan lalu. Jaringanmu belum berbuah. Investasimu merah. Proyek yang kamu banggakan tidak berjalan seperti rencana. Dan kamu mulai bertanya: <em>&ldquo;Untuk apa semua ini?&rdquo;</em><br><br>Inilah titik di mana kesuperioran yang sesungguhnya diuji. Bukan saat kamu sedang naik, tapi saat kamu tidak punya alasan kuat untuk bangun pagi.</div>
+    </div>
+    <p class="body-t">Gemini menyebutnya <strong>&ldquo;entropi emosional&rdquo;</strong> &mdash; dan mengakui ini variabel tersulit dalam 5 tahun. ChatGPT menyebutnya <em>&ldquo;konsistensi bertahun-tahun&rdquo;</em> tanpa benar-benar menjelaskan bagaimana. Claude lebih blak-blakan: <strong>tidak ada roadmap yang bisa menjawabnya selain karakter yang sudah dibangun jauh sebelum hari itu tiba.</strong></p>
+    <div class="pq">
+      <div class="pq-t">&ldquo;Superioritas sejati bukan dibuktikan di hari terbaikmu. Ia dibuktikan di hari ke-847, ketika tidak ada yang tepuk tangan, tidak ada metrik yang naik, dan satu-satunya alasan untuk lanjut adalah siapa dirimu.&rdquo;</div>
+      <div class="pq-c">&mdash; Pertanyaan yang tidak dijawab AI manapun</div>
+    </div>
+    <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+      <div class="card" style="--card-col:#9b6b9b">
+        <span class="card-ico">&#129517;</span>
+        <div class="card-title">Miliki Visi yang Lebih Besar dari Motivasi</div>
+        <div class="card-desc">Motivasi datang dan pergi. Tapi visi yang cukup kuat bisa membawamu melewati hari-hari di mana motivasi tidak hadir sama sekali.</div>
+      </div>
+      <div class="card" style="--card-col:#6b9b9b">
+        <span class="card-ico">&#128101;</span>
+        <div class="card-title">Bangun Akuntabilitas Manusia</div>
+        <div class="card-desc">Sistem tidak bisa menepuk bahumu. Orang bisa. Temukan satu atau dua orang yang benar-benar peduli dengan perjalananmu.</div>
+      </div>
+      <div class="card" style="--card-col:#9b9b6b">
+        <span class="card-ico">&#128260;</span>
+        <div class="card-title">Izinkan Mundur, Bukan Berhenti</div>
+        <div class="card-desc">Mundur satu langkah untuk memperbaiki fondasi berbeda dari berhenti. Manusia konsisten tahu kapan harus jeda dan kapan harus lanjut.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-nav">
+    <a class="ch-nav-btn" href="#ch4"><span class="ch-nav-lbl">&larr; Bab Sebelumnya</span><span class="ch-nav-name">04 &mdash; Peta 5 Tahun</span></a>
+    <a class="ch-nav-btn" href="#final-sec"><span class="ch-nav-lbl">Bab Berikutnya &rarr;</span><span class="ch-nav-name">Penutup</span></a>
+  </div>
+</section>
+<div class="ch-sep"></div>
+
+<!-- PENUTUP -->
+<section id="final-sec" class="chapter" data-ch="6">
+  <div id="final-sec-inner" class="final-c">
+    <div class="final-roman">VI</div>
+    <div class="final-title">Bukan tentang menjadi sempurna.<br>Tapi tentang tidak berhenti.</div>
+    <p class="final-body">
+      Tiga kecerdasan buatan terbaik dunia memberikan tiga perspektif berbeda. Gemini memberi cetak biru mesin manusia yang presisi. ChatGPT memberi roadmap 10 langkah yang komprehensif. Claude mencoba jujur tentang bagian yang paling sulit.<br><br>
+      Tapi ketiganya tidak bisa melakukan satu hal yang hanya bisa kamu lakukan sendiri: <em>memutuskan untuk memulai, dan memutuskan untuk tidak berhenti.</em><br><br>
+      Kesuperioran bukan status yang kamu raih lalu simpan. Ia adalah kualitas yang kamu pilih ulang setiap pagi &mdash; termasuk di hari ke-847.
+    </p>
+    <div class="final-sig">&mdash; Disintesis dari Claude &middot; Gemini &middot; ChatGPT &middot; 2026</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="ft-title">SUPE<span>RIOR</span></div>
+    <div class="ft-copy" style="margin-top:6px">Sintesis tiga kecerdasan buatan &middot; Untuk semua kalangan &middot; 2026</div>
+  </div>
+  <div style="font-family:var(--mono);font-size:.5rem;color:var(--dim);text-align:right">
+    <div>6 Bab &middot; ~28 Menit</div>
+    <div style="margin-top:4px">Claude &middot; Gemini &middot; ChatGPT</div>
+  </div>
+</footer>
+
+<!-- BTT -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ke atas">&#8593;</button>
+
+</div><!-- #main -->
+
+<script>
+'use strict';
+
+/* CANVAS COVER */
+var cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');
+function rsz(){cvs.width=window.innerWidth;cvs.height=window.innerHeight;}
+rsz();window.addEventListener('resize',rsz);
+var pts=[];
+for(var i=0;i<70;i++) pts.push({
+  x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+  r:Math.random()*1.4+.3,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,
+  a:Math.random()*.4+.08});
+function drawCvs(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  for(var i=0;i<pts.length;i++){
+    for(var j=i+1;j<pts.length;j++){
+      var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){
+        ctx.beginPath();
+        ctx.strokeStyle='rgba(212,168,67,'+((1-d/110)*.12)+')';
+        ctx.lineWidth=.5;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.stroke();}}}
+  pts.forEach(function(p){
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(212,168,67,'+p.a+')';ctx.fill();
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>cvs.width)p.vx*=-1;
+    if(p.y<0||p.y>cvs.height)p.vy*=-1;});
+  requestAnimationFrame(drawCvs);}
+drawCvs();
+
+/* FONT SIZE */
+var fsLevels=[14,17,20],fsIdx=1;
+function setFS(dir){
+  if(dir===-1&&fsIdx>0)fsIdx--;
+  else if(dir===1&&fsIdx<2)fsIdx++;
+  else if(dir===0)fsIdx=1;
+  document.documentElement.style.setProperty('--fz',fsLevels[fsIdx]+'px');
+  document.querySelectorAll('.fs-btn').forEach(function(b,i){
+    b.classList.toggle('act-fs',i===fsIdx);});
+  try{localStorage.setItem('sup_fs',fsIdx);}catch(e){}}
+try{var sfi=parseInt(localStorage.getItem('sup_fs'));
+  if(!isNaN(sfi)&&sfi>=0&&sfi<=2){fsIdx=sfi;setFS(0);}}catch(e){}
+
+/* THEME */
+function toggleTheme(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  var next=cur==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',next);
+  var btn=document.getElementById('theme-btn');
+  btn.textContent=next==='dark'?'Gelap':'Terang';
+  try{localStorage.setItem('sup_theme',next);}catch(e){}}
+try{var st=localStorage.getItem('sup_theme');
+  if(st){document.documentElement.setAttribute('data-theme',st);
+    var tb=document.getElementById('theme-btn');
+    if(tb)tb.textContent=st==='dark'?'Gelap':'Terang';}}catch(e){}
+
+/* FOCUS MODE */
+var focusOn=false;
+function toggleFocus(){
+  focusOn=!focusOn;
+  document.body.classList.toggle('focus-mode',focusOn);
+  var fb=document.getElementById('focus-btn');
+  if(fb)fb.classList.toggle('act',focusOn);
+  if(focusOn){
+    var msg=document.getElementById('focus-msg');
+    if(msg){msg.classList.add('show');
+      setTimeout(function(){msg.classList.remove('show');},2500);}}}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&focusOn)toggleFocus();});
+
+/* SIDEBAR */
+var sbOpen=window.innerWidth>900;
+(function(){
+  var sb=document.getElementById('sidebar');
+  var mn=document.getElementById('main');
+  if(sbOpen){sb.classList.remove('closed');}
+  else{sb.classList.add('closed');if(mn)mn.classList.add('full');}
+})();
+function toggleSB(){
+  sbOpen=!sbOpen;
+  var sb=document.getElementById('sidebar');
+  var mn=document.getElementById('main');
+  sb.classList.toggle('closed',!sbOpen);
+  if(window.innerWidth>900&&mn)mn.classList.toggle('full',!sbOpen);}
+
+/* SCROLL */
+var sections=['cover','ch1','ch2','ch3','ch4','ch5','final-sec'];
+var tocItems=document.querySelectorAll('.toc-item');
+function onScroll(){
+  var st=window.scrollY;
+  var dh=document.documentElement.scrollHeight-window.innerHeight;
+  var pct=dh>0?st/dh:0;
+  var prog=document.getElementById('prog');
+  if(prog)prog.style.transform='scaleX('+pct+')';
+  var p=Math.round(pct*100);
+  var pt=document.getElementById('pct-txt');
+  if(pt)pt.textContent=p+'%';
+  var sf=document.getElementById('sb-fill');
+  if(sf)sf.style.width=p+'%';
+  var btt=document.getElementById('btt');
+  if(btt)btt.classList.toggle('show',st>500);
+  var cur=0;
+  sections.forEach(function(id,i){
+    var el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<=window.innerHeight*0.4)cur=i;});
+  tocItems.forEach(function(t,i){t.classList.toggle('act',i===cur);});}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+/* TOC GOTO */
+function goTo(id){
+  var el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+  if(window.innerWidth<=900&&sbOpen)toggleSB();}
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+
+/* BOOKMARKS */
+var bookmarks={};
+try{var bmRaw=localStorage.getItem('sup_bm');
+  if(bmRaw)bookmarks=JSON.parse(bmRaw);}catch(e){}
+function saveBM(){
+  try{localStorage.setItem('sup_bm',JSON.stringify(bookmarks));}catch(e){}}
+function toggleBM(id,name){
+  if(bookmarks[id]){delete bookmarks[id];}
+  else{bookmarks[id]={name:name,ts:Date.now()};}
+  saveBM();renderBM();updateBMBtns();}
+function renderBM(){
+  var list=document.getElementById('bm-list');
+  if(!list)return;
+  var keys=Object.keys(bookmarks);
+  if(keys.length===0){
+    list.innerHTML='<div class="bm-empty">Belum ada bookmark.</div>';
+    return;}
+  var html='';
+  keys.forEach(function(k){
+    html+='<div class="bm-item" data-id="'+k+'">'
+      +'<span class="bm-ico">&#9733;</span>'
+      +'<span class="bm-txt">'+bookmarks[k].name+'</span>'
+      +'<button class="bm-del" data-id="'+k+'">&#10005;</button>'
+      +'</div>';});
+  list.innerHTML=html;
+  list.querySelectorAll('.bm-item').forEach(function(el){
+    el.addEventListener('click',function(){goTo(el.dataset.id);});});
+  list.querySelectorAll('.bm-del').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      delete bookmarks[btn.dataset.id];
+      saveBM();renderBM();updateBMBtns();});});}
+function updateBMBtns(){
+  document.querySelectorAll('.ch-bm-btn').forEach(function(b){
+    var ch=b.closest('.chapter');
+    var id=ch?ch.id:null;
+    if(id)b.classList.toggle('bm-active',!!bookmarks[id]);});}
+renderBM();updateBMBtns();
+
+/* SEARCH */
+var siEl=document.getElementById('si');
+var srEl=document.getElementById('sr');
+var searchIndex=[];
+document.querySelectorAll('.chapter').forEach(function(ch){
+  var chId=ch.id;
+  var hEl=ch.querySelector('.ch-h');
+  var chTitle=hEl?hEl.textContent.trim():'';
+  var sel='.card-title,.card-desc,.body-t,.lead,.pq-t,.tl-title,.tl-desc,.d847-title,.d847-body,.hcard-title,.hcard-desc';
+  ch.querySelectorAll(sel).forEach(function(el){
+    var txt=el.textContent.trim();
+    if(txt.length>20)searchIndex.push({chId:chId,chTitle:chTitle,text:txt});});});
+
+var searchTO;
+function doSearch(q){
+  if(!q||q.length<2){srEl.classList.remove('show');return;}
+  q=q.toLowerCase();
+  var results=searchIndex.filter(function(item){
+    return item.text.toLowerCase().indexOf(q)>=0;}).slice(0,8);
+  if(results.length===0){
+    srEl.innerHTML='<div class="sr-empty">Tidak ditemukan: '+q+'</div>';
+  } else {
+    var babMap={cover:'Sampul',ch1:'Bab 1',ch2:'Bab 2',ch3:'Bab 3',ch4:'Bab 4',ch5:'Bab 5','final-sec':'Penutup'};
+    var html='<div class="sr-header">'+results.length+' hasil ditemukan</div>';
+    results.forEach(function(r){
+      var snip=r.text.length>120?r.text.substring(0,120)+'...':r.text;
+      var idx=snip.toLowerCase().indexOf(q);
+      var hl=snip;
+      if(idx>=0){hl=snip.substring(0,idx)+'<mark>'+snip.substring(idx,idx+q.length)+'</mark>'+snip.substring(idx+q.length);}
+      var babLabel=babMap[r.chId]||r.chId;
+      html+='<div class="sr-item" data-id="'+r.chId+'">'
+        +'<div class="sr-bab">'+babLabel+' &mdash; '+r.chTitle+'</div>'
+        +'<div class="sr-text">'+hl+'</div>'
+        +'</div>';});
+    srEl.innerHTML=html;
+    srEl.querySelectorAll('.sr-item').forEach(function(el){
+      el.addEventListener('click',function(){
+        goTo(el.dataset.id);
+        srEl.classList.remove('show');
+        siEl.value='';siEl.classList.remove('open');});});}
+  srEl.classList.add('show');}
+
+if(siEl){
+  siEl.addEventListener('focus',function(){siEl.classList.add('open');});
+  siEl.addEventListener('blur',function(){
+    setTimeout(function(){siEl.classList.remove('open');srEl.classList.remove('show');},200);});
+  siEl.addEventListener('input',function(){
+    clearTimeout(searchTO);
+    searchTO=setTimeout(function(){doSearch(siEl.value.trim());},220);});}
+var sico=document.querySelector('.s-icon');
+if(sico){sico.addEventListener('mousedown',function(e){
+  e.preventDefault();siEl.classList.add('open');siEl.focus();});}
+</script>
+</body>
+</html>
